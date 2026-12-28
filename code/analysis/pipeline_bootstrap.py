@@ -12,6 +12,8 @@ trained on copies of the rows it later predicts, which biases the bootstrap dist
 Usage (run from the repository root):
   python code/analysis/pipeline_bootstrap.py oulad --data /path/to/OULAD --reps 500 --out results/real_data
   python code/analysis/pipeline_bootstrap.py xes --source /path/to/train_valid_sequences_quelevel.csv --reps 500 --out results/real_data
+  ... oulad --splits 40      repeated cross-fitting instead of the bootstrap: same data, new fold assignments
+  ... oulad --cohort full    all 13,529 registrations instead of the article's 5,859 (see reanalysis_oulad.py)
 The run can be stopped and restarted: finished resamples are kept in the CSV and skipped.
 Default is the article's 300-tree setting; --fast (100 trees) is for testing only.
 """
@@ -25,9 +27,9 @@ import nc_common as nc
 SEED = 20261226
 
 
-def one(X, T, V, g, groups, new_groups, targets, ctrl, fast):
+def one(X, T, V, g, groups, new_groups, targets, ctrl, fast, seed=20260626):
     """groups: original ids (cross-fitting folds); new_groups: resample labels (clusters)."""
-    e, m0, m1, _ = nc.crossfit(X, T, V, groups, 20260626, fast)
+    e, m0, m1, _ = nc.crossfit(X, T, V, groups, seed, fast)
     est, cov, keep = nc.aipw(T, V, e, m0, m1, new_groups)
     rho = np.array([nc.corr(V[keep][:, j], g[keep]) for j in range(V.shape[1])])
     lo = nc.loco(est, cov, rho, ctrl)
@@ -39,7 +41,21 @@ def one(X, T, V, g, groups, new_groups, targets, ctrl, fast):
     return out
 
 
+def splits(label, X, T, V, g, groups, targets, ctrl, names, args):
+    """Variation of the point estimates over random cross-fitting splits of the same data."""
+    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    with (out / f'repeated_crossfit_{label}.csv').open('w', newline='') as f:
+        w = None
+        for s in range(args.splits):
+            r = dict(seed=1000 + s, **one(X, T, V, g, groups, groups, targets, ctrl, args.fast, 1000 + s))
+            if w is None:
+                w = csv.DictWriter(f, fieldnames=list(r)); w.writeheader()
+            w.writerow(r); f.flush(); print(label, r, flush=True)
+
+
 def bootstrap(label, X, T, V, g, groups, targets, ctrl, names, args):
+    if args.splits:
+        return splits(label, X, T, V, g, groups, targets, ctrl, names, args)
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     path = out / f'pipeline_bootstrap_{label}.csv'
     point = one(X, T, V, g, groups, groups, targets, ctrl, args.fast)
@@ -77,11 +93,12 @@ def bootstrap(label, X, T, V, g, groups, targets, ctrl, names, args):
 def oulad(args):
     import pandas as pd
     import reanalysis_oulad as ro
-    info, reg, ass, sa, vle = ro.load(args.data)
+    info, reg, ass, sa, vle = ro.load(args.data); info = ro.select_cohort(info, args.data, args.cohort)
+    tag = '' if args.cohort == 'published' else '_full'
     designs, _ = ro.design_frames(ro.frame(info, reg, ass, sa, ['2013B', '2013J']), 7)
     for name in args.designs or ['reference', 'landmark']:
         d = designs[name]; F = ro.features(d, vle, 'cut'); V, _ = ro.outcomes(d)
-        bootstrap(f'oulad_{name}', ro.covariates(d, F), d['T'].to_numpy(), V, F[:, 0].astype(float),
+        bootstrap(f'oulad{tag}_{name}', ro.covariates(d, F), d['T'].to_numpy(), V, F[:, 0].astype(float),
                   d.id_student.to_numpy(), [0, 1], list(range(2, 8)), ro.TARGETS + ro.CONTROLS, args)
 
 
@@ -107,5 +124,6 @@ if __name__ == '__main__':
     p.add_argument('--data'); p.add_argument('--source'); p.add_argument('--out', default='results/real_data')
     p.add_argument('--reps', type=int, default=500); p.add_argument('--sample', type=int, default=6000)
     p.add_argument('--designs', nargs='+', help='oulad: reference landmark landmark_strict; xes: fractional_A fixed_A fractional_B2 fixed_B2')
+    p.add_argument('--cohort', choices=['published', 'full'], default='published'); p.add_argument('--splits', type=int, default=0)
     p.add_argument('--fast', action='store_true')
     a = p.parse_args(); (oulad if a.dataset == 'oulad' else xes)(a)

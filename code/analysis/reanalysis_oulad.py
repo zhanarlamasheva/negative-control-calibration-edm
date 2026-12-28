@@ -21,9 +21,16 @@ assessments, studentAssessment, studentVle) and produces:
      frequency; and the estimate using only controls above a prespecified retention
      threshold. Optionally a full-pipeline cluster bootstrap (--pipeline-boot N).
 
+Cohort: the article uses the training sample of the original project, not every
+registration of the two presentations. It is rebuilt here from the raw files with the
+rules in code/data/oulad_loader.py: at least 10 distinct VLE days before the first
+deadline (6,893 of 13,529 registrations), then the 85% training part of a split
+stratified by final result (seed 42), 5,859 registrations. `--cohort full` skips both
+steps and uses all 13,529 registrations.
+
 Usage:
   python reanalysis_oulad.py --data /path/to/OULAD --out results_oulad [--landmark-days 7]
-         [--threshold 0.95] [--pipeline-boot 200] [--fast]
+         [--cohort published|full] [--threshold 0.95] [--pipeline-boot 200] [--fast]
 """
 import argparse, json, sys
 from pathlib import Path
@@ -48,6 +55,17 @@ def load(d):
         for c in ('date', 'date_submitted', 'date_registration', 'date_unregistration'):
             if c in f: f[c] = pd.to_numeric(f[c], errors='coerce')
     return info, reg, ass, sa, vle
+
+
+def select_cohort(info, data, cohort='published'):
+    """Registrations of the article's cohort, in the row order of studentInfo.csv."""
+    if cohort == 'full':
+        return info
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'data'))
+    from oulad_loader import OULADLoader
+    loader = OULADLoader(data)
+    target, _ = loader.filter_active(loader.load_target(), loader.load_daily_vle(), min_days=10)
+    return info.merge(loader.make_splits(target)['train'][KEY], on=KEY, how='inner')
 
 
 def first_assessment(ass):
@@ -221,12 +239,14 @@ def markdown(res):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--data', required=True); p.add_argument('--out', default='results_oulad')
+    p.add_argument('--cohort', choices=['published', 'full'], default='published')
     p.add_argument('--presentations', nargs='+', default=['2013B', '2013J'])
     p.add_argument('--landmark-days', type=int, default=7); p.add_argument('--threshold', type=float, default=.95)
     p.add_argument('--sign-boot', type=int, default=2000); p.add_argument('--pipeline-boot', type=int, default=0)
     p.add_argument('--fast', action='store_true', help='100 trees instead of 300 (testing only)')
     args = p.parse_args()
     info, reg, ass, sa, vle = load(args.data)
+    info = select_cohort(info, args.data, args.cohort)
     df = frame(info, reg, ass, sa, args.presentations)
     designs, flow = design_frames(df, args.landmark_days)
     res = dict(settings=vars(args), coding_audit=coding_audit(df, vle), landmark_flow=flow,
