@@ -62,7 +62,7 @@ The JSON files used for the article are saved in `results/real_data/`. Do not us
 | Table 7; Section 5.3 | `run_xes3g5m_sensitivity.py` | console and saved JSON |
 | Table 8; Section 5.4 | `reanalysis_xes.py` | `modes.fixed` |
 | Section 5.2 cleaning counts | `reanalysis_xes.py` | `provenance` |
-| Table 9 (binary simulation) | `code/simulations/run_binary_validation.py` | written to `binary_results/` next to the script; not saved in this repository |
+| Table 9 (binary simulation) | `code/simulations/run_binary_validation.py` | `results/binary_known_truth/summary.csv` (bias, RMSE, coverage and mean interval width; the script writes to `binary_results/` next to itself) |
 | Table 10 (Gaussian stress test) | `code/simulations/run_experiments.py` | console |
 | Table 11 (binary AIPW stress test) | `code/simulations/run_binary_stress.py` | `results/binary_results/` (seed 20261031) |
 | Control-only factor scenario (Section 6) | `code/simulations/run_control_only_factor.py` | console |

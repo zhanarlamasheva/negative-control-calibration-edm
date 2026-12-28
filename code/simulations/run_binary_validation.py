@@ -90,10 +90,11 @@ def main():
     print('Quadrature and logistic score checks passed',flush=True)
     if args.verify_only: return
     start=time.time(); out=ROOT/'binary_results'; out.mkdir(exist_ok=True)
+    proto=ROOT/'BINARY_PROTOCOL_RU.md'  # working note, not part of the repository
     config=dict(seed=args.seed,n=2000,replications=args.replications,alphas=[0.,.5],scenarios=scenarios,
                 numpy=np.__version__,crossfit_folds=2,propensity_bounds=[.02,.98],
                 source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-                protocol_sha256=hashlib.sha256((ROOT/'BINARY_PROTOCOL_RU.md').read_bytes()).hexdigest())
+                protocol_sha256=hashlib.sha256(proto.read_bytes()).hexdigest() if proto.exists() else None)
     (out/'config.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
     summary=[]; raw=[]
     for s in scenarios:
