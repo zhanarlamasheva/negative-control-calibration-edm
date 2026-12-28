@@ -1,0 +1,22 @@
+{
+  "label": "xes_fixed_B2",
+  "resamples": 500,
+  "fast": false,
+  "loco_rises": 1.0,
+  "targets": {
+    "late_accuracy": {
+      "point_raw": 0.01117433383124641,
+      "point_signed": 0.06824537606497556,
+      "raw_ci95": [
+        -0.0179,
+        0.0383
+      ],
+      "signed_ci95": [
+        0.039,
+        0.1008
+      ],
+      "signs": "++--",
+      "any_sign_change": 0.0
+    }
+  }
+}

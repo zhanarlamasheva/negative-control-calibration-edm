@@ -1,0 +1,22 @@
+{
+  "label": "xes_fractional_A",
+  "resamples": 500,
+  "fast": false,
+  "loco_rises": 0.0,
+  "targets": {
+    "late_accuracy": {
+      "point_raw": 0.4429619416828825,
+      "point_signed": 0.17815252075355614,
+      "raw_ci95": [
+        0.3956,
+        0.482
+      ],
+      "signed_ci95": [
+        0.1246,
+        0.2172
+      ],
+      "signs": "++++",
+      "any_sign_change": 0.0
+    }
+  }
+}
