@@ -17,7 +17,7 @@ OULAD analyses use the 2013B and 2013J presentations (5,859 registrations).
 
 ## Environment
 
-Python 3.10+ with `numpy`, `pandas`, `scikit-learn` and `xgboost` (see `requirements.txt`).
+Python 3.10+ with `numpy`, `pandas`, `scipy`, `scikit-learn`, `xgboost` and `matplotlib` (see `requirements.txt`). The interval-validity simulation also needs `gcc`.
 All real-data scripts use seed 20260626; the sign bootstrap uses 2,000 student-cluster draws.
 
 ## Reproducing the real-data results
@@ -26,7 +26,10 @@ All real-data scripts use seed 20260626; the sign bootstrap uses 2,000 student-c
 python code/analysis/reanalysis_oulad.py --data /path/to/OULAD --out results/real_data
 python code/analysis/reanalysis_xes.py --source /path/to/train_valid_sequences_quelevel.csv --out results/real_data
 python code/reporting/table4_drop_one.py results/real_data/oulad_reanalysis.json
+python code/analysis/revision_diagnostics.py results/real_data
 python code/reporting/figure2_real_panels.py results/real_data figure2_panels_CD.png
+python code/simulations/run_interval_validity.py --out results/interval_validity
+python code/reporting/figures_revision.py results/real_data results/interval_validity results/figure
 ```
 
 Each re-analysis script writes a JSON file with every reported number and a Markdown summary.
@@ -54,6 +57,10 @@ The JSON files used for the article are saved in `results/real_data/`. Do not us
 | Control-only factor scenario (Section 6) | `code/simulations/run_control_only_factor.py` | console |
 | Tables 12–13 (two-factor OULAD experiment) | `code/simulations/run_oulad_two_factors.py` | `results/oulad_two_factors/` |
 | Figure 2, panels C–D | `code/reporting/figure2_real_panels.py` | `results/figure/figure2_audit_summary.png`, from both re-analysis JSON files |
+| Section 3.7, Equation (12) check; Section 4.4 coherence test; Sections 5.2 and 5.4 decomposition | `code/analysis/revision_diagnostics.py` | console, computed from `results/real_data/*.json` |
+| Tables A1–A2 | `code/analysis/revision_diagnostics.py` | console, computed from `results/real_data/*.json` |
+| Section 6.6; Tables A3–A4 | `code/simulations/run_interval_validity.py`, `signpool_boot.c` | `results/interval_validity/` (seed 20261226) |
+| Figure 3 and Figure A1 | `code/reporting/figures_revision.py` | `results/figure/figure3_protocol.png`, `results/figure/figureA1_loco_vs_target.png` |
 | Other figures | `code/reporting/` | `results/figure/` |
 
 ## Repository structure
@@ -64,10 +71,11 @@ The JSON files used for the article are saved in `results/real_data/`. Do not us
 - `code/data/`, `code/models/` — loaders and models from the larger project this work grew out of; they are not needed to reproduce the article.
 - `results/real_data/` — saved re-analysis outputs used in the article.
 - `results/binary_results/`, `results/oulad_two_factors/` — saved simulation outputs.
+- `results/interval_validity/` — replication-level output and summaries of the interval-validity simulation.
 - `results/figure/` — figures.
 
 ## Known limitations
 
 - The re-analysis scripts are the sole source of OULAD and XES3G5M numbers in the article. An earlier pipeline built on processed inputs gave slightly different values (for example, 5,629 instead of 5,563 OULAD registrations on common support); those values are no longer reported.
 - Several scripts in `code/reporting/` and `code/analysis/` (for example, `integrate_results.py` and `run_real_data_audit.py`) belong to that earlier pipeline and expect intermediate files that are not included.
-- Real-data intervals are nominal; a full-pipeline bootstrap is available through `reanalysis_oulad.py --pipeline-boot N` but was not run for the article.
+- Real-data intervals are nominal; a full-pipeline bootstrap for both datasets is available in `code/analysis/pipeline_bootstrap.py` but was not run for the article. Use it instead of `reanalysis_oulad.py --pipeline-boot N`, which lets copies of a resampled student fall into different cross-fitting folds.
