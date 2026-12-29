@@ -24,6 +24,11 @@ def oriented_mark(value, panel_mean, z, crit):
     return 'bad' if abs(z) > crit else 'cond'
 
 
+def percent(q):
+    """One decimal; two decimals between 99% and 100%, so that only 'every draw' is shown as 100.0%."""
+    return f'{100 * q:.2f}%' if .99 < q < 1 else f'{100 * q + 1e-9:.1f}%'
+
+
 def figure3(O, X, path):
     rows = []
     con = {}
@@ -32,7 +37,7 @@ def figure3(O, X, path):
     for c, lab in OC:
         r = [('ok', 'baseline')] * 2
         for d in ('reference', 'landmark'):
-            q = O[d]['sign_stability_common_support']['marginal'][c]['sign_retention']; r.append(('ok' if q >= .95 else 'bad', f'{100 * q + 1e-9:.1f}%'))
+            q = O[d]['sign_stability_common_support']['marginal'][c]['sign_retention']; r.append(('ok' if q >= .95 else 'bad', percent(q)))
         for d in ('reference', 'landmark'):
             v = con[d][c]   # 2.39: one-sided 5% critical value, Bonferroni-corrected for six controls
             r.append((oriented_mark(v, np.mean(list(con[d].values())), v / O[d]['estimates'][c]['se'], 2.39), minus(v)))
@@ -43,8 +48,8 @@ def figure3(O, X, path):
         val = {m: np.array(sign[m]) * [r['raw'] for r in P[m]['full_panel']['loco']['rows']] for m in P}; xr[D] = []
         for i, (c, lab) in enumerate(XC):
             # early activity under Design B2: elapsed time may belong to the same behaviour as the exposure (Section 5.4)
-            r = [('cond', 'needs O1'), ('cond', 'unclear') if (D, c) == ('B2', 'early_activity') else ('ok', 'precedes')]
-            r += [('ok', f"{100 * P[m]['sign_stability_development']['marginal'][c]['sign_retention']:.1f}%") for m in P]
+            r = [('cond', 'needs O1'), ('cond', 'see 5.4') if (D, c) == ('B2', 'early_activity') else ('ok', 'precedes')]
+            r += [('ok', percent(P[m]['sign_stability_development']['marginal'][c]['sign_retention'])) for m in P]
             reversed_ = sign['fractional'][i] != sign['fixed'][i]
             for m in P:
                 same = val[m][i] * val[m].mean() > 0
@@ -80,7 +85,7 @@ def figure3(O, X, path):
             [T(x0 + w4 * (k + .5), y + .08, t, 7, ha='center', color='#444444') for k, t in enumerate(('reference', 'landmark') if j == 0 else ('fractional', 'fixed'))]; y += .18
         T(.03, y + rh / 2, l); [cell(x0 + w4 * k, y, w4, *r[k]) for k in range(2)]; cell(x5, y, w5, 'bad', 'none'); T(x6 + w6 / 2, y + rh / 2, 'no correction', 7, ha='center'); y += rh + (.05 if j == 0 else 0)
     y += .13
-    for x, (st, t) in zip((.03, 1.62, 3.45), (('ok', 'no objection'), ('cond', 'conditional or unclear'), ('bad', 'fails the check'))):
+    for x, (st, t) in zip((.03, 1.62, 3.45), (('ok', 'passed'), ('cond', 'unresolved'), ('bad', 'failed'))):
         f, c, s = ST[st]; ax.add_patch(plt.Rectangle((x, y), .2, .16, fc=f, ec='none')); T(x + .1, y + .08, s, 7, color=c, ha='center'); T(x + .27, y + .08, t, 7)
     fig.savefig(path, dpi=600); plt.close(fig)
 
