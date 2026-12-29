@@ -18,6 +18,7 @@ For each design and treatment (A = middle accuracy, B2 = middle session regulari
 Usage:
   python reanalysis_xes.py --source .../train_valid_sequences_quelevel.csv --out results_xes
          [--early 30 --middle 30 --late-max 40 --late-min 10] [--fast]
+         [--modes fractional --activity elapsed]   separates the window change from the redefinition of early activity
 """
 import argparse, hashlib, json, sys
 from pathlib import Path
@@ -85,6 +86,8 @@ def build_rows(seqs, mode, args):
         for q in np.unique(early[:, 0]):
             ans = early[early[:, 0] == q, 1]; sums[int(q)] = sums.get(int(q), 0.) + float(ans.sum()); cnt[int(q)] = cnt.get(int(q), 0) + len(ans)
     diff = {q: sums[q] / cnt[q] for q in sums}
+    # early activity: event count with fractional windows, elapsed time with fixed windows (30 events for everyone)
+    count = mode == 'fractional' and getattr(args, 'activity', 'scheme') == 'scheme'
     rows = []
     for u in sel:
         early, middle, late = windows(seqs[u], mode, args)
@@ -92,7 +95,7 @@ def build_rows(seqs, mode, args):
         rows.append(dict(group=u, holdout=u in hold,
                          early_accuracy=float(early[:, 1].mean()),
                          early_ability=float(np.mean(early[:, 1] - np.array([diff.get(int(q), .5) for q in early[:, 0]]))),
-                         early_activity=len(early) if mode == 'fractional' else float(np.ptp(early[:, 2])),
+                         early_activity=len(early) if count else float(np.ptp(early[:, 2])),
                          early_concept_diversity=len(np.unique(early[:, 3])),
                          early_wrong_concepts=len(np.unique(early[early[:, 1] == 0, 3])),
                          middle_accuracy=float(middle[:, 1].mean()), late_accuracy=float(late[:, 1].mean()),
@@ -153,11 +156,14 @@ def main():
     p.add_argument('--early', type=int, default=30); p.add_argument('--middle', type=int, default=30)
     p.add_argument('--late-max', type=int, default=40); p.add_argument('--late-min', type=int, default=10)
     p.add_argument('--sample', type=int, default=6000); p.add_argument('--sign-boot', type=int, default=2000)
+    p.add_argument('--modes', nargs='+', default=['fractional', 'fixed'])
+    p.add_argument('--activity', choices=['scheme', 'elapsed'], default='scheme',
+                   help='elapsed: measure early activity as elapsed time under fractional windows too')
     p.add_argument('--fast', action='store_true')
     args = p.parse_args()
     seqs, prov = parse(args.source)
-    res = dict(settings=vars(args), provenance=prov, modes={})
-    for mode in ('fractional', 'fixed'):
+    res = dict(settings=vars(args), environment=nc.environment(), provenance=prov, modes={})
+    for mode in args.modes:
         rows, flow = build_rows(seqs, mode, args)
         res['modes'][mode] = dict(flow=flow, designs={d: analyse(rows, d, fld, args) for d, fld in
                                                       (('A', 'middle_accuracy'), ('B2', 'middle_session_regularity'))})

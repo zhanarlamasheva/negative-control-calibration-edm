@@ -18,26 +18,42 @@ minus = lambda v: f'{v:+.3f}'.replace('-', '\u2212')
 loco = lambda l: ('ok' if l['corrected_rmse'] < l['raw_rmse'] else 'bad', f"{l['raw_rmse']:.3f} \u2192 {l['corrected_rmse']:.3f}")
 
 
+def oriented_mark(value, panel_mean, z, crit):
+    """Check 3b for one contrast after orientation: does it have the sign of the panel mean?"""
+    if value * panel_mean > 0: return 'ok'
+    return 'bad' if abs(z) > crit else 'cond'
+
+
 def figure3(O, X, path):
-    rows, xr = [], []
+    rows = []
+    con = {}
+    for d in ('reference', 'landmark'):
+        e = O[d]['estimates']; con[d] = {c: np.sign(e['not_withdrawn']['proxy_correlation'] * e[c]['proxy_correlation']) * e[c]['estimate'] for c, _ in OC}
     for c, lab in OC:
         r = [('ok', 'baseline')] * 2
         for d in ('reference', 'landmark'):
             q = O[d]['sign_stability_common_support']['marginal'][c]['sign_retention']; r.append(('ok' if q >= .95 else 'bad', f'{100 * q + 1e-9:.1f}%'))
         for d in ('reference', 'landmark'):
-            e = O[d]['estimates']; o = np.sign(e['not_withdrawn']['proxy_correlation'] * e[c]['proxy_correlation']) * e[c]['estimate']
-            # 2.39: one-sided 5% critical value, Bonferroni-corrected for six controls
-            r.append(('ok' if o > 0 else 'bad' if o / e[c]['se'] < -2.39 else 'cond', minus(o)))
+            v = con[d][c]   # 2.39: one-sided 5% critical value, Bonferroni-corrected for six controls
+            r.append((oriented_mark(v, np.mean(list(con[d].values())), v / O[d]['estimates'][c]['se'], 2.39), minus(v)))
         rows.append((lab, r))
-    for i, (c, lab) in enumerate(XC):
-        r = [('cond', 'needs O1'), ('ok', 'precedes')]
-        r += [('ok', f"{100 * X[m]['designs']['A']['sign_stability_development']['marginal'][c]['sign_retention']:.1f}%") for m in ('fractional', 'fixed')]
-        for m in ('fractional', 'fixed'):
-            fp = X[m]['designs']['A']['full_panel']; o = fp['target']['orientation'][i] * fp['loco']['rows'][i]['raw']; r.append(('ok' if o > 0 else 'bad', minus(o)))
-        xr.append((lab, r))
+    xr = {}
+    for D in ('A', 'B2'):
+        P = {m: X[m]['designs'][D] for m in ('fractional', 'fixed')}; sign = {m: P[m]['full_panel']['target']['orientation'] for m in P}
+        val = {m: np.array(sign[m]) * [r['raw'] for r in P[m]['full_panel']['loco']['rows']] for m in P}; xr[D] = []
+        for i, (c, lab) in enumerate(XC):
+            # early activity under Design B2: elapsed time may belong to the same behaviour as the exposure (Section 5.4)
+            r = [('cond', 'needs O1'), ('cond', 'unclear') if (D, c) == ('B2', 'early_activity') else ('ok', 'precedes')]
+            r += [('ok', f"{100 * P[m]['sign_stability_development']['marginal'][c]['sign_retention']:.1f}%") for m in P]
+            reversed_ = sign['fractional'][i] != sign['fixed'][i]
+            for m in P:
+                same = val[m][i] * val[m].mean() > 0
+                assert same or reversed_   # no standard errors are saved for these contrasts; none is needed
+                r.append(('bad' if reversed_ else 'ok', minus(val[m][i])))
+            xr[D].append((lab, r))
     pan = [('OULAD, non-withdrawal', [loco(O[d]['loco']) for d in ('reference', 'landmark')])]
     pan += [(n, [loco(X[m]['designs'][d]['full_panel']['loco']) for m in ('fractional', 'fixed')]) for d, n in (('A', 'XES3G5M, Design A'), ('B2', 'XES3G5M, Design B2'))]
-    W, H = 5.46, 4.98; fig = plt.figure(figsize=(W, H)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis('off')
+    W, H = 5.46, 6.17; fig = plt.figure(figsize=(W, H)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis('off')
     x0, cw, gap, rh = 1.42, .655, .055, .222; xs = [x0 + k * cw + (k // 2) * gap for k in range(6)]
     T = lambda x, y, s, size=8, **k: ax.text(x, y, s, fontsize=size, va='center', **k)
 
@@ -50,7 +66,8 @@ def figure3(O, X, path):
     y = .03; T(.03, y + .14, 'Control-level checks')
     for k, t in enumerate(['1. Control validity', '3a. Sign retained\nin bootstrap', '3b. Contrast after\norientation']): T(xs[2 * k] + cw, y + .14, t, ha='center', linespacing=1.05)
     y = .36; ax.plot([.03, W - .03], [y - .03] * 2, color='k', lw=.6)
-    for lab, sub, block in (('OULAD', ('reference', 'landmark'), rows), ('XES3G5M, Design A', ('fractional', 'fixed'), xr)):
+    for lab, sub, block in (('OULAD', ('reference', 'landmark'), rows), ('XES3G5M, Design A', ('fractional', 'fixed'), xr['A']),
+                            ('XES3G5M, Design B2', ('fractional', 'fixed'), xr['B2'])):
         head(y, lab, sub); y += .21
         for l, r in block:
             T(.03, y + rh / 2, l); [cell(xs[k], y, cw, *r[k]) for k in range(6)]; y += rh

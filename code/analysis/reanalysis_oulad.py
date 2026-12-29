@@ -249,7 +249,7 @@ def main():
     info = select_cohort(info, args.data, args.cohort)
     df = frame(info, reg, ass, sa, args.presentations)
     designs, flow = design_frames(df, args.landmark_days)
-    res = dict(settings=vars(args), coding_audit=coding_audit(df, vle), landmark_flow=flow,
+    res = dict(settings=vars(args), environment=nc.environment(), coding_audit=coding_audit(df, vle), landmark_flow=flow,
                designs={k: analyse(d, vle, args, k) for k, d in designs.items()})
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     (out / 'oulad_reanalysis.json').write_text(json.dumps(res, indent=2, default=float), encoding='utf-8')

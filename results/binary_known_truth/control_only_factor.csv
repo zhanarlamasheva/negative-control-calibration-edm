@@ -1,0 +1,9 @@
+scenario,alpha,true_ate,method,bias,rmse,coverage,reject_zero,loco_raw_rmse,loco_corrected_rmse,loco_pass_rate
+matched,0.0,0.0,uncalibrated,0.1206,0.1232,0.006,0.994,0.1235,0.0272,1.0
+matched,0.0,0.0,sign_mom,-0.0005,0.0276,0.952,0.048,0.1235,0.0272,1.0
+matched,0.5,0.1052,uncalibrated,0.1218,0.1243,0.0,1.0,0.1235,0.0272,1.0
+matched,0.5,0.1052,sign_mom,0.0006,0.0273,0.954,0.96,0.1235,0.0272,1.0
+control_only_factor,0.0,0.0,uncalibrated,0.0897,0.0929,0.042,0.958,0.2609,0.0251,1.0
+control_only_factor,0.0,0.0,sign_mom,-0.1703,0.1724,0.0,1.0,0.2609,0.0251,1.0
+control_only_factor,0.5,0.1052,uncalibrated,0.0895,0.0926,0.04,1.0,0.2609,0.0251,1.0
+control_only_factor,0.5,0.1052,sign_mom,-0.1704,0.1724,0.0,0.71,0.2609,0.0251,1.0

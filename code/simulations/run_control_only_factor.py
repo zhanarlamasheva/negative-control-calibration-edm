@@ -1,9 +1,12 @@
 """Reviewer scenario: a factor that biases every control equally but not the target.
-Reuses the data-generating code of run_binary_validation.py (Table 7) and adds the
-leave-one-control-out (LOCO) null-prediction diagnostic computed inside each replication."""
-import sys, json, csv
+Reuses the data-generating code of run_binary_validation.py (Table 9) and adds the
+leave-one-control-out (LOCO) null-prediction diagnostic computed inside each replication.
+
+Usage: python code/simulations/run_control_only_factor.py [replications, default 500] [output csv]"""
+import sys, csv
+from pathlib import Path
 import numpy as np
-sys.path.insert(0, sys.argv[1])
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_binary_validation as rb
 
 SIGNS = rb.SIGNS
@@ -17,7 +20,8 @@ def loco(d, values, g):
 
 SCEN = [dict(name='matched', w=[1., 0.], ly=[.8, 0.], lc=[.8, 0.]),
         dict(name='control_only_factor', w=[1., 1.], ly=[.8, 0.], lc=[.8, .8])]
-R = int(sys.argv[2]) if len(sys.argv) > 2 else 500
+R = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'results/binary_known_truth/control_only_factor.csv'
 rows = []
 for s in SCEN:
     for alpha in [0., .5]:
@@ -46,5 +50,5 @@ for s in SCEN:
                 loco_raw_rmse=round(lr.mean(), 4), loco_corrected_rmse=round(lc_.mean(), 4),
                 loco_pass_rate=round(np.mean(lc_ < lr), 3)))
         print(rows[-1], flush=True)
-with open('/home/claude/sim/control_only_factor.csv', 'w', newline='') as f:
+with open(OUT, 'w', newline='') as f:
     wr = csv.DictWriter(f, fieldnames=list(rows[0])); wr.writeheader(); wr.writerows(rows)
