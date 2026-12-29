@@ -17,6 +17,14 @@ from xgboost import XGBClassifier
 Z = 1.959963984540054
 
 
+def environment():
+    """Library versions and platform. Folds depend on scikit-learn, trees on XGBoost and the platform."""
+    import platform
+    from importlib.metadata import version
+    return dict(python=platform.python_version(), platform=f'{platform.system()} {platform.machine()}',
+                **{k: version(k) for k in ('numpy', 'pandas', 'scikit-learn', 'xgboost')})
+
+
 def classifier(seed, fast=False):
     return XGBClassifier(n_estimators=100 if fast else 300, max_depth=4, learning_rate=.05 if not fast else .1,
                          subsample=.8, colsample_bytree=.8, eval_metric='logloss', random_state=seed, n_jobs=4)

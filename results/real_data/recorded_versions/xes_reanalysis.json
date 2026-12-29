@@ -1,0 +1,1001 @@
+{
+  "settings": {
+    "source": "XES3G5M/question_level/train_valid_sequences_quelevel.csv",
+    "out": "pinned",
+    "early": 30,
+    "middle": 30,
+    "late_max": 40,
+    "late_min": 10,
+    "sample": 6000,
+    "sign_boot": 2000,
+    "modes": [
+      "fractional",
+      "fixed"
+    ],
+    "activity": "scheme",
+    "fast": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.5.0"
+  },
+  "provenance": {
+    "source": "XES3G5M/question_level/train_valid_sequences_quelevel.csv",
+    "sha256": "52bb050fbdb3f35cab3fe9e50f58d258d0e8e1794231f9b9026416917166ec83",
+    "source_rows": 30965,
+    "users": 14453,
+    "padding_or_invalid_removed": 1746626,
+    "duplicate_events_removed": 45472,
+    "conflicting_event_keys": 662
+  },
+  "modes": {
+    "fractional": {
+      "flow": {
+        "eligible": 14453,
+        "sampled": 6000,
+        "development": 4800,
+        "holdout": 1200
+      },
+      "designs": {
+        "A": {
+          "flow": {
+            "development_after_design_filter": 4800,
+            "holdout_after_design_filter": 1200,
+            "development_common_support": 4592,
+            "holdout_common_support": 1158
+          },
+          "treated_share": 0.50125,
+          "full_panel": {
+            "target": {
+              "raw": 0.4429619416828825,
+              "raw_ci": [
+                0.40684165843308373,
+                0.47908222493268127
+              ],
+              "orientation": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "signed_mean": 0.26480942092932636,
+              "spread": 0.045214687836332645,
+              "corrected": 0.17815252075355614,
+              "mom_ci": [
+                0.0824549223847832,
+                0.2738501191223291
+              ],
+              "cov_ci": [
+                0.14023431012443574,
+                0.21607073138267655
+              ]
+            },
+            "loco": {
+              "rows": [
+                {
+                  "control": "early_accuracy",
+                  "raw": 0.21733839220267062,
+                  "corrected": -0.06329470496887432,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.19510339596795834,
+                  "holdout_corrected": -0.0855297012035866,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_ability",
+                  "raw": 0.23052464413104087,
+                  "corrected": -0.04571303573104732,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.2165621582010822,
+                  "holdout_corrected": -0.05967552166100598,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_activity",
+                  "raw": 0.3067932753782404,
+                  "corrected": 0.05597847259855204,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.29365031795756136,
+                  "holdout_corrected": 0.042835515177872985,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_concept_diversity",
+                  "raw": 0.30458137200535357,
+                  "corrected": 0.0530292681013696,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.2916001650214402,
+                  "holdout_corrected": 0.040048061117456235,
+                  "holdout_excludes_zero": false
+                }
+              ],
+              "raw_rmse": 0.26798764629500993,
+              "corrected_rmse": 0.05486709848050704,
+              "excluded": 0,
+              "k": 4,
+              "holdout_raw_rmse": 0.2530936926120683,
+              "holdout_corrected_rmse": 0.05982312728642096,
+              "holdout_excluded": 0
+            }
+          },
+          "without_accuracy_and_ability": {
+            "target": {
+              "raw": 0.4429619416828825,
+              "raw_ci": [
+                0.40684165843308373,
+                0.47908222493268127
+              ],
+              "orientation": [
+                1,
+                1
+              ],
+              "signed_mean": 0.30568732369179696,
+              "spread": 0.0,
+              "corrected": 0.13727461799108553,
+              "mom_ci": [
+                0.10115433474128677,
+                0.1733949012408843
+              ],
+              "cov_ci": [
+                0.09630145304721607,
+                0.178247782934955
+              ]
+            },
+            "loco": {
+              "rows": [
+                {
+                  "control": "early_activity",
+                  "raw": 0.3067932753782404,
+                  "corrected": 0.0022119033728868476,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.29365031795756136,
+                  "holdout_corrected": -0.01093105404779221,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_concept_diversity",
+                  "raw": 0.30458137200535357,
+                  "corrected": -0.0022119033728868476,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.2916001650214402,
+                  "holdout_corrected": -0.01519311035680021,
+                  "holdout_excludes_zero": false
+                }
+              ],
+              "raw_rmse": 0.3056893243065355,
+              "corrected_rmse": 0.0022119033728868476,
+              "excluded": 0,
+              "k": 2,
+              "holdout_raw_rmse": 0.29262703692337455,
+              "holdout_corrected_rmse": 0.01323477511916361,
+              "holdout_excluded": 0
+            }
+          },
+          "sign_stability_development": {
+            "marginal": {
+              "late_accuracy": {
+                "correlation": 0.5074634453751048,
+                "ci95": [
+                  0.48774423693162305,
+                  0.5270039792899284
+                ],
+                "sign_retention": 1.0
+              },
+              "early_accuracy": {
+                "correlation": 0.7441918056589407,
+                "ci95": [
+                  0.7344956129142055,
+                  0.7538831790613877
+                ],
+                "sign_retention": 1.0
+              },
+              "early_ability": {
+                "correlation": 0.7746827880758811,
+                "ci95": [
+                  0.7661356677886911,
+                  0.7830841810129519
+                ],
+                "sign_retention": 1.0
+              },
+              "early_activity": {
+                "correlation": 0.22707445586255534,
+                "ci95": [
+                  0.20036376500547579,
+                  0.2550912220578926
+                ],
+                "sign_retention": 1.0
+              },
+              "early_concept_diversity": {
+                "correlation": 0.17710808215585527,
+                "ci95": [
+                  0.1503612385648745,
+                  0.20620678834163594
+                ],
+                "sign_retention": 1.0
+              }
+            },
+            "orientation_changes": {
+              "late_accuracy": {
+                "any_control_flips": 0.0,
+                "per_control_flip_rate": {
+                  "early_accuracy": 0.0,
+                  "early_ability": 0.0,
+                  "early_activity": 0.0,
+                  "early_concept_diversity": 0.0
+                },
+                "signed_estimate_sign_only_ci95": [
+                  0.17815252075355614,
+                  0.17815252075355614
+                ]
+              }
+            },
+            "residualised": {
+              "late_accuracy": {
+                "correlation": 0.268289829135525,
+                "ci95": [
+                  0.24309259019800628,
+                  0.29406087708582096
+                ],
+                "sign_retention": 1.0
+              },
+              "early_accuracy": {
+                "correlation": 0.4730425055960817,
+                "ci95": [
+                  0.4512349010195998,
+                  0.49483761272570764
+                ],
+                "sign_retention": 1.0
+              },
+              "early_ability": {
+                "correlation": 0.5863212879544525,
+                "ci95": [
+                  0.5676441643399746,
+                  0.6056631884461986
+                ],
+                "sign_retention": 1.0
+              },
+              "early_activity": {
+                "correlation": 0.5680179808601291,
+                "ci95": [
+                  0.5510687975527256,
+                  0.584795866644092
+                ],
+                "sign_retention": 1.0
+              },
+              "early_concept_diversity": {
+                "correlation": 0.5506616537887925,
+                "ci95": [
+                  0.5349453311634261,
+                  0.5683329569507668
+                ],
+                "sign_retention": 1.0
+              }
+            }
+          }
+        },
+        "B2": {
+          "flow": {
+            "development_after_design_filter": 4782,
+            "holdout_after_design_filter": 1194,
+            "development_common_support": 4782,
+            "holdout_common_support": 1194
+          },
+          "treated_share": 0.5,
+          "full_panel": {
+            "target": {
+              "raw": -0.0064849231689242896,
+              "raw_ci": [
+                -0.031217520154011677,
+                0.018247673816163094
+              ],
+              "orientation": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "signed_mean": -0.027079681955310027,
+              "spread": 0.0,
+              "corrected": 0.02059475878638574,
+              "mom_ci": [
+                -0.004137838198701647,
+                0.04532735577147312
+              ],
+              "cov_ci": [
+                -0.0051163876728736665,
+                0.046305905245645144
+              ]
+            },
+            "loco": {
+              "rows": [
+                {
+                  "control": "early_accuracy",
+                  "raw": -0.018758393274781966,
+                  "corrected": 0.011095051574037413,
+                  "excludes_zero": false,
+                  "holdout_raw": -0.02355436306736512,
+                  "holdout_corrected": 0.0062990817814542605,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_ability",
+                  "raw": -0.039689344257136376,
+                  "corrected": -0.0168128830691018,
+                  "excludes_zero": false,
+                  "holdout_raw": -0.03105280194689517,
+                  "holdout_corrected": -0.008176340758860597,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_activity",
+                  "raw": -0.018897024735105305,
+                  "corrected": 0.01091020962693963,
+                  "excludes_zero": false,
+                  "holdout_raw": -0.04851828242380019,
+                  "holdout_corrected": -0.018711048061755258,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_concept_diversity",
+                  "raw": -0.030973965554216457,
+                  "corrected": -0.005192378131875241,
+                  "excludes_zero": false,
+                  "holdout_raw": -0.056169156666265006,
+                  "holdout_corrected": -0.03038756924392379,
+                  "holdout_excludes_zero": false
+                }
+              ],
+              "raw_rmse": 0.028476329871517145,
+              "corrected_rmse": 0.011744857079739013,
+              "excluded": 0,
+              "k": 4,
+              "holdout_raw_rmse": 0.04191682961000692,
+              "holdout_corrected_rmse": 0.01857443581658695,
+              "holdout_excluded": 0
+            }
+          },
+          "without_accuracy_and_ability": {
+            "target": {
+              "raw": -0.0064849231689242896,
+              "raw_ci": [
+                -0.031217520154011677,
+                0.018247673816163094
+              ],
+              "orientation": [
+                1,
+                1
+              ],
+              "signed_mean": -0.024935495144660882,
+              "spread": 0.0,
+              "corrected": 0.018450571975736595,
+              "mom_ci": [
+                -0.006282025009350791,
+                0.043183168960823984
+              ],
+              "cov_ci": [
+                -0.011569887627992416,
+                0.048471031579465605
+              ]
+            },
+            "loco": {
+              "rows": [
+                {
+                  "control": "early_activity",
+                  "raw": -0.018897024735105305,
+                  "corrected": 0.012076940819111152,
+                  "excludes_zero": false,
+                  "holdout_raw": -0.04851828242380019,
+                  "holdout_corrected": -0.017544316869583736,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_concept_diversity",
+                  "raw": -0.030973965554216457,
+                  "corrected": -0.012076940819111152,
+                  "excludes_zero": false,
+                  "holdout_raw": -0.056169156666265006,
+                  "holdout_corrected": -0.037272131931159705,
+                  "holdout_excludes_zero": false
+                }
+              ],
+              "raw_rmse": 0.02565622815217554,
+              "corrected_rmse": 0.012076940819111152,
+              "excluded": 0,
+              "k": 2,
+              "holdout_raw_rmse": 0.0524833206359652,
+              "holdout_corrected_rmse": 0.02912915097556171,
+              "holdout_excluded": 0
+            }
+          },
+          "sign_stability_development": {
+            "marginal": {
+              "late_accuracy": {
+                "correlation": 0.5285346229085763,
+                "ci95": [
+                  0.5103544471888911,
+                  0.5460980131438586
+                ],
+                "sign_retention": 1.0
+              },
+              "early_accuracy": {
+                "correlation": 0.7477254407376259,
+                "ci95": [
+                  0.7385732764674489,
+                  0.7565688984592924
+                ],
+                "sign_retention": 1.0
+              },
+              "early_ability": {
+                "correlation": 0.7756650243470877,
+                "ci95": [
+                  0.7674781259721203,
+                  0.7834312189656476
+                ],
+                "sign_retention": 1.0
+              },
+              "early_activity": {
+                "correlation": 0.1852029554609243,
+                "ci95": [
+                  0.16018197524845637,
+                  0.21245263301604886
+                ],
+                "sign_retention": 1.0
+              },
+              "early_concept_diversity": {
+                "correlation": 0.1345305482645591,
+                "ci95": [
+                  0.10782547341787707,
+                  0.1620800365357211
+                ],
+                "sign_retention": 1.0
+              }
+            },
+            "orientation_changes": {
+              "late_accuracy": {
+                "any_control_flips": 0.0,
+                "per_control_flip_rate": {
+                  "early_accuracy": 0.0,
+                  "early_ability": 0.0,
+                  "early_activity": 0.0,
+                  "early_concept_diversity": 0.0
+                },
+                "signed_estimate_sign_only_ci95": [
+                  0.02059475878638574,
+                  0.02059475878638574
+                ]
+              }
+            },
+            "residualised": {
+              "late_accuracy": {
+                "correlation": 0.2673727848214979,
+                "ci95": [
+                  0.24126644552348742,
+                  0.2934384857546427
+                ],
+                "sign_retention": 1.0
+              },
+              "early_accuracy": {
+                "correlation": 0.46692825376741687,
+                "ci95": [
+                  0.44430558936904757,
+                  0.4891063247758104
+                ],
+                "sign_retention": 1.0
+              },
+              "early_ability": {
+                "correlation": 0.5756864096396401,
+                "ci95": [
+                  0.556353348104562,
+                  0.5942847554858851
+                ],
+                "sign_retention": 1.0
+              },
+              "early_activity": {
+                "correlation": 0.5555753699047735,
+                "ci95": [
+                  0.5393856604599078,
+                  0.5725545826753743
+                ],
+                "sign_retention": 1.0
+              },
+              "early_concept_diversity": {
+                "correlation": 0.5363919260193682,
+                "ci95": [
+                  0.5195221224125441,
+                  0.5530726113661366
+                ],
+                "sign_retention": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "fixed": {
+      "flow": {
+        "eligible": 14453,
+        "sampled": 6000,
+        "development": 4800,
+        "holdout": 1200
+      },
+      "designs": {
+        "A": {
+          "flow": {
+            "development_after_design_filter": 4800,
+            "holdout_after_design_filter": 1200,
+            "development_common_support": 4791,
+            "holdout_common_support": 1200
+          },
+          "treated_share": 0.5402083333333333,
+          "full_panel": {
+            "target": {
+              "raw": 0.36581485100468647,
+              "raw_ci": [
+                0.33073343829789803,
+                0.4008962637114749
+              ],
+              "orientation": [
+                1,
+                1,
+                -1,
+                -1
+              ],
+              "signed_mean": 0.014865700461504495,
+              "spread": 0.07745723775479803,
+              "corrected": 0.350949150543182,
+              "mom_ci": [
+                0.19513511771493203,
+                0.5067631833714319
+              ],
+              "cov_ci": [
+                0.3116236574998719,
+                0.39027464358649205
+              ]
+            },
+            "loco": {
+              "rows": [
+                {
+                  "control": "early_accuracy",
+                  "raw": 0.06390235661003245,
+                  "corrected": 0.06538220819803726,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.04692228819840956,
+                  "holdout_corrected": 0.048402139786414375,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_ability",
+                  "raw": 0.09982932023305943,
+                  "corrected": 0.11328482636207324,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.0896866713097313,
+                  "holdout_corrected": 0.10314217743874513,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_activity",
+                  "raw": 0.055885542924200046,
+                  "corrected": 0.09433499118093938,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.10651127711478156,
+                  "holdout_corrected": 0.1449607253715209,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_concept_diversity",
+                  "raw": 0.04838333207287384,
+                  "corrected": 0.0843320433791711,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.03433286331150111,
+                  "holdout_corrected": 0.07028157461779838,
+                  "holdout_excludes_zero": false
+                }
+              ],
+              "raw_rmse": 0.06984544560835208,
+              "corrected_rmse": 0.09099350132612614,
+              "excluded": 0,
+              "k": 4,
+              "holdout_raw_rmse": 0.07544666625534623,
+              "holdout_corrected_rmse": 0.09865873951873683,
+              "holdout_excluded": 0
+            }
+          },
+          "without_accuracy_and_ability": {
+            "target": {
+              "raw": 0.36581485100468647,
+              "raw_ci": [
+                0.33073343829789803,
+                0.4008962637114749
+              ],
+              "orientation": [
+                -1,
+                -1
+              ],
+              "signed_mean": -0.05213443749853694,
+              "spread": 0.0,
+              "corrected": 0.41794928850322344,
+              "mom_ci": [
+                0.382867875796435,
+                0.4530307012100119
+              ],
+              "cov_ci": [
+                0.37025718012215264,
+                0.46564139688429423
+              ]
+            },
+            "loco": {
+              "rows": [
+                {
+                  "control": "early_activity",
+                  "raw": 0.055885542924200046,
+                  "corrected": 0.007502210851326206,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.10651127711478156,
+                  "holdout_corrected": 0.05812794504190772,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_concept_diversity",
+                  "raw": 0.04838333207287384,
+                  "corrected": -0.007502210851326206,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.03433286331150111,
+                  "holdout_corrected": -0.02155267961269894,
+                  "holdout_excludes_zero": false
+                }
+              ],
+              "raw_rmse": 0.05226921048957306,
+              "corrected_rmse": 0.007502210851326206,
+              "excluded": 0,
+              "k": 2,
+              "holdout_raw_rmse": 0.07913089679697814,
+              "holdout_corrected_rmse": 0.04383706190703645,
+              "holdout_excluded": 0
+            }
+          },
+          "sign_stability_development": {
+            "marginal": {
+              "late_accuracy": {
+                "correlation": 0.4640939274824887,
+                "ci95": [
+                  0.44209994708270267,
+                  0.4846660248419049
+                ],
+                "sign_retention": 1.0
+              },
+              "early_accuracy": {
+                "correlation": 0.7511931506240794,
+                "ci95": [
+                  0.742196756919793,
+                  0.760885289263408
+                ],
+                "sign_retention": 1.0
+              },
+              "early_ability": {
+                "correlation": 0.7922778393348192,
+                "ci95": [
+                  0.7851537480158608,
+                  0.7999797869896764
+                ],
+                "sign_retention": 1.0
+              },
+              "early_activity": {
+                "correlation": -0.05545059016376789,
+                "ci95": [
+                  -0.08302475414789609,
+                  -0.028031692247223395
+                ],
+                "sign_retention": 1.0
+              },
+              "early_concept_diversity": {
+                "correlation": -0.05478338358024958,
+                "ci95": [
+                  -0.0833060055657714,
+                  -0.02701110961066471
+                ],
+                "sign_retention": 0.9995
+              }
+            },
+            "orientation_changes": {
+              "late_accuracy": {
+                "any_control_flips": 0.0005,
+                "per_control_flip_rate": {
+                  "early_accuracy": 0.0,
+                  "early_ability": 0.0,
+                  "early_activity": 0.0,
+                  "early_concept_diversity": 0.0005
+                },
+                "signed_estimate_sign_only_ci95": [
+                  0.350949150543182,
+                  0.350949150543182
+                ]
+              }
+            },
+            "residualised": {
+              "late_accuracy": {
+                "correlation": 0.1729386020299016,
+                "ci95": [
+                  0.14569228644556995,
+                  0.19854537169468942
+                ],
+                "sign_retention": 1.0
+              },
+              "early_accuracy": {
+                "correlation": 0.30889712323737945,
+                "ci95": [
+                  0.28239542634537085,
+                  0.33549278083321865
+                ],
+                "sign_retention": 1.0
+              },
+              "early_ability": {
+                "correlation": 0.5110914908103547,
+                "ci95": [
+                  0.4912428587652486,
+                  0.5304697760617981
+                ],
+                "sign_retention": 1.0
+              },
+              "early_activity": {
+                "correlation": -0.0328948833964766,
+                "ci95": [
+                  -0.06074896340287867,
+                  -0.00438063656703229
+                ],
+                "sign_retention": 0.988
+              },
+              "early_concept_diversity": {
+                "correlation": 0.191670962004797,
+                "ci95": [
+                  0.16358496860978577,
+                  0.21821126172193483
+                ],
+                "sign_retention": 1.0
+              }
+            }
+          }
+        },
+        "B2": {
+          "flow": {
+            "development_after_design_filter": 4329,
+            "holdout_after_design_filter": 1080,
+            "development_common_support": 4329,
+            "holdout_common_support": 1080
+          },
+          "treated_share": 0.5001155001155001,
+          "full_panel": {
+            "target": {
+              "raw": 0.01117433383124641,
+              "raw_ci": [
+                -0.01564427863734646,
+                0.03799294629983928
+              ],
+              "orientation": [
+                1,
+                1,
+                -1,
+                -1
+              ],
+              "signed_mean": -0.05707104223372915,
+              "spread": 0.12232980684639069,
+              "corrected": 0.06824537606497556,
+              "mom_ci": [
+                -0.17301187693590186,
+                0.309502629065853
+              ],
+              "cov_ci": [
+                0.03871251102287534,
+                0.09777824110707578
+              ]
+            },
+            "loco": {
+              "rows": [
+                {
+                  "control": "early_accuracy",
+                  "raw": -0.013902640332441917,
+                  "corrected": 0.05755786920171631,
+                  "excludes_zero": false,
+                  "holdout_raw": 0.025226842840391034,
+                  "holdout_corrected": 0.09668735237454926,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_ability",
+                  "raw": -0.048902269384444884,
+                  "corrected": 0.01089169713237903,
+                  "excludes_zero": false,
+                  "holdout_raw": -0.03922421070534457,
+                  "holdout_corrected": 0.020569755811479344,
+                  "holdout_excludes_zero": false
+                },
+                {
+                  "control": "early_activity",
+                  "raw": 0.22783042495460892,
+                  "corrected": 0.227679176961173,
+                  "excludes_zero": true,
+                  "holdout_raw": 0.22950517811399423,
+                  "holdout_corrected": 0.22935393012055832,
+                  "holdout_excludes_zero": true
+                },
+                {
+                  "control": "early_concept_diversity",
+                  "raw": -0.0623511657365791,
+                  "corrected": -0.1592296106270777,
+                  "excludes_zero": false,
+                  "holdout_raw": -0.07419671575456903,
+                  "holdout_corrected": -0.17107516064506761,
+                  "holdout_excludes_zero": false
+                }
+              ],
+              "raw_rmse": 0.12080882186627567,
+              "corrected_rmse": 0.14197131215111142,
+              "excluded": 1,
+              "k": 4,
+              "holdout_raw_rmse": 0.12283394452985257,
+              "holdout_corrected_rmse": 0.1513617313051963,
+              "holdout_excluded": 1
+            }
+          },
+          "without_accuracy_and_ability": {
+            "target": {
+              "raw": 0.01117433383124641,
+              "raw_ci": [
+                -0.01564427863734646,
+                0.03799294629983928
+              ],
+              "orientation": [
+                -1,
+                -1
+              ],
+              "signed_mean": -0.0827396296090149,
+              "spread": 0.2046448391886921,
+              "corrected": 0.09391396344026132,
+              "mom_ci": [
+                -0.30807814079078183,
+                0.49590606767130446
+              ],
+              "cov_ci": [
+                0.05724187689083425,
+                0.13058604998968837
+              ]
+            },
+            "loco": {
+              "rows": [
+                {
+                  "control": "early_activity",
+                  "raw": 0.22783042495460892,
+                  "corrected": 0.29018159069118804,
+                  "excludes_zero": true,
+                  "holdout_raw": 0.22950517811399423,
+                  "holdout_corrected": 0.29185634385057335,
+                  "holdout_excludes_zero": true
+                },
+                {
+                  "control": "early_concept_diversity",
+                  "raw": -0.0623511657365791,
+                  "corrected": -0.29018159069118804,
+                  "excludes_zero": true,
+                  "holdout_raw": -0.07419671575456903,
+                  "holdout_corrected": -0.30202714070917797,
+                  "holdout_excludes_zero": true
+                }
+              ],
+              "raw_rmse": 0.16702450479451816,
+              "corrected_rmse": 0.29018159069118804,
+              "excluded": 2,
+              "k": 2,
+              "holdout_raw_rmse": 0.17055465313192208,
+              "holdout_corrected_rmse": 0.2969852851327702,
+              "holdout_excluded": 2
+            }
+          },
+          "sign_stability_development": {
+            "marginal": {
+              "late_accuracy": {
+                "correlation": 0.4710705988906614,
+                "ci95": [
+                  0.44887343955733516,
+                  0.4926049601591808
+                ],
+                "sign_retention": 1.0
+              },
+              "early_accuracy": {
+                "correlation": 0.7579430250098187,
+                "ci95": [
+                  0.7480278140214804,
+                  0.7672205952671894
+                ],
+                "sign_retention": 1.0
+              },
+              "early_ability": {
+                "correlation": 0.7933693038716765,
+                "ci95": [
+                  0.785231799207989,
+                  0.8012254332137184
+                ],
+                "sign_retention": 1.0
+              },
+              "early_activity": {
+                "correlation": -0.05594790848138222,
+                "ci95": [
+                  -0.08689605425687846,
+                  -0.02638390061385351
+                ],
+                "sign_retention": 1.0
+              },
+              "early_concept_diversity": {
+                "correlation": -0.055795457834432856,
+                "ci95": [
+                  -0.08692783283074526,
+                  -0.025509172320694492
+                ],
+                "sign_retention": 1.0
+              }
+            },
+            "orientation_changes": {
+              "late_accuracy": {
+                "any_control_flips": 0.0,
+                "per_control_flip_rate": {
+                  "early_accuracy": 0.0,
+                  "early_ability": 0.0,
+                  "early_activity": 0.0,
+                  "early_concept_diversity": 0.0
+                },
+                "signed_estimate_sign_only_ci95": [
+                  0.06824537606497556,
+                  0.06824537606497556
+                ]
+              }
+            },
+            "residualised": {
+              "late_accuracy": {
+                "correlation": 0.17838197242179063,
+                "ci95": [
+                  0.1501199945006841,
+                  0.20625779749012513
+                ],
+                "sign_retention": 1.0
+              },
+              "early_accuracy": {
+                "correlation": 0.3259109611218977,
+                "ci95": [
+                  0.2987307694813229,
+                  0.3555265057094429
+                ],
+                "sign_retention": 1.0
+              },
+              "early_ability": {
+                "correlation": 0.5138610647680588,
+                "ci95": [
+                  0.49144993614018195,
+                  0.5353442187301083
+                ],
+                "sign_retention": 1.0
+              },
+              "early_activity": {
+                "correlation": -0.018327172192629373,
+                "ci95": [
+                  -0.04704010582446512,
+                  0.010665949292159985
+                ],
+                "sign_retention": 0.888
+              },
+              "early_concept_diversity": {
+                "correlation": 0.25648566372987003,
+                "ci95": [
+                  0.22936494739088154,
+                  0.28158582352359174
+                ],
+                "sign_retention": 1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

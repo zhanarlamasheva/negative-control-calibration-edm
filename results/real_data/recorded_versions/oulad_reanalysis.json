@@ -1,0 +1,1220 @@
+{
+  "settings": {
+    "data": "OULAD",
+    "out": "pinned",
+    "cohort": "published",
+    "presentations": [
+      "2013B",
+      "2013J"
+    ],
+    "landmark_days": 7,
+    "threshold": 0.95,
+    "sign_boot": 2000,
+    "pipeline_boot": 0,
+    "fast": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.5.0"
+  },
+  "coding_audit": {
+    "registrations": 5859,
+    "on_time_non_banked": 4690,
+    "on_time_banked": 32,
+    "late_submission": 943,
+    "no_submission": 194,
+    "no_submission_withdrew_before_deadline": 79,
+    "withdrew_before_deadline_any": 87,
+    "withdrew_before_deadline_coded_T0": 81,
+    "registered_after_deadline": 0,
+    "banked_any": 32,
+    "early_submitters": 3721,
+    "early_submitters_with_clicks_after_submission": 1727,
+    "median_share_of_window_clicks_after_submission": 0.0,
+    "coding_in_manuscript": "T=1 if the first assessment was submitted on or before its deadline (banked included); late, missing and withdrawn-before-deadline registrations coded T=0"
+  },
+  "landmark_flow": {
+    "all": 5859,
+    "registered_by_L": 5857,
+    "not_withdrawn_by_L": 5794,
+    "not_banked": 5763,
+    "not_submitted_by_L": 5292,
+    "strict_no_withdrawal_before_deadline": 5270
+  },
+  "designs": {
+    "reference": {
+      "n": 5859,
+      "n_common_support": 5581,
+      "n_students": 5547,
+      "treated_share": 0.8059395801331285,
+      "imd_missing": 273,
+      "estimates": {
+        "not_withdrawn": {
+          "estimate": 0.1634892905004031,
+          "se": 0.023984157192708907,
+          "proxy_correlation": 0.06328687586185332
+        },
+        "successful_completion": {
+          "estimate": 0.277736460139465,
+          "se": 0.026175139517369193,
+          "proxy_correlation": 0.11376185594386336
+        },
+        "disability": {
+          "estimate": -0.045335539950958646,
+          "se": 0.017324617418473926,
+          "proxy_correlation": -0.020841120422579486
+        },
+        "male": {
+          "estimate": -0.014012854837133354,
+          "se": 0.027582660288099695,
+          "proxy_correlation": 0.15638154318669006
+        },
+        "age_35_plus": {
+          "estimate": -0.05469897592204877,
+          "se": 0.027162040007679553,
+          "proxy_correlation": 0.12487841845386656
+        },
+        "higher_education": {
+          "estimate": 0.023070926352107564,
+          "se": 0.017616599062921404,
+          "proxy_correlation": 0.032464865844201884
+        },
+        "imd_50_plus": {
+          "estimate": 0.008126251184784982,
+          "se": 0.026360442063901958,
+          "proxy_correlation": 0.01654659295468435
+        },
+        "previous_attempts": {
+          "estimate": -0.06415344238076184,
+          "se": 0.019165162400229297,
+          "proxy_correlation": -0.04056190046607535
+        }
+      },
+      "targets": {
+        "not_withdrawn": {
+          "raw": 0.1634892905004031,
+          "raw_ci": [
+            0.11648120620314634,
+            0.21049737479765984
+          ],
+          "orientation": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "signed_mean": 0.011995721518238486,
+          "spread": 0.035920831379044144,
+          "corrected": 0.1514935689821646,
+          "mom_ci": [
+            0.06683887128551708,
+            0.2361482666788121
+          ],
+          "cov_ci": [
+            0.10204793596440179,
+            0.2009392019999274
+          ]
+        },
+        "successful_completion": {
+          "raw": 0.277736460139465,
+          "raw_ci": [
+            0.22643412939511026,
+            0.32903879088381977
+          ],
+          "orientation": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "signed_mean": 0.011995721518238486,
+          "spread": 0.035920831379044144,
+          "corrected": 0.26574073862122655,
+          "mom_ci": [
+            0.1786282424302899,
+            0.3528532348121632
+          ],
+          "cov_ci": [
+            0.21285893633273634,
+            0.31862254090971676
+          ]
+        }
+      },
+      "drop_one": {
+        "not_withdrawn": {
+          "disability": 0.15816153266870864,
+          "male": 0.14629185371109024,
+          "age_35_plus": 0.13815462949410715,
+          "higher_education": 0.15370860994893842,
+          "imd_50_plus": 0.1507196749154739,
+          "previous_attempts": 0.1619251131546693
+        },
+        "successful_completion": {
+          "disability": 0.27240870230777053,
+          "male": 0.26053902335015217,
+          "age_35_plus": 0.25240179913316907,
+          "higher_education": 0.2679557795880003,
+          "imd_50_plus": 0.26496684455453584,
+          "previous_attempts": 0.2761722827937312
+        }
+      },
+      "loco": {
+        "rows": [
+          {
+            "control": "disability",
+            "raw": -0.045335539950958646,
+            "corrected": -0.040007782119264194,
+            "excludes_zero": false
+          },
+          {
+            "control": "male",
+            "raw": -0.014012854837133354,
+            "corrected": -0.03121029162644621,
+            "excludes_zero": false
+          },
+          {
+            "control": "age_35_plus",
+            "raw": -0.05469897592204877,
+            "corrected": -0.0800336369283447,
+            "excludes_zero": true
+          },
+          {
+            "control": "higher_education",
+            "raw": 0.023070926352107564,
+            "corrected": 0.013290245800642895,
+            "excludes_zero": false
+          },
+          {
+            "control": "imd_50_plus",
+            "raw": 0.008126251184784982,
+            "corrected": -0.004643364400144205,
+            "excludes_zero": false
+          },
+          {
+            "control": "previous_attempts",
+            "raw": -0.06415344238076184,
+            "corrected": -0.06258926503502803,
+            "excludes_zero": false
+          }
+        ],
+        "raw_rmse": 0.04073822328930724,
+        "corrected_rmse": 0.046718475177577316,
+        "excluded": 1,
+        "k": 6
+      },
+      "sign_stability_common_support": {
+        "marginal": {
+          "not_withdrawn": {
+            "correlation": 0.0632868758618533,
+            "ci95": [
+              0.03776002452531363,
+              0.08724063564878969
+            ],
+            "sign_retention": 1.0
+          },
+          "successful_completion": {
+            "correlation": 0.11376185594386312,
+            "ci95": [
+              0.08983042845805093,
+              0.13621725275214702
+            ],
+            "sign_retention": 1.0
+          },
+          "disability": {
+            "correlation": -0.02084112042257953,
+            "ci95": [
+              -0.046793359995144834,
+              0.006614547856338826
+            ],
+            "sign_retention": 0.9225
+          },
+          "male": {
+            "correlation": 0.15638154318669056,
+            "ci95": [
+              0.13152633205316863,
+              0.18089738838326055
+            ],
+            "sign_retention": 1.0
+          },
+          "age_35_plus": {
+            "correlation": 0.1248784184538663,
+            "ci95": [
+              0.09662495280042717,
+              0.153426575827587
+            ],
+            "sign_retention": 1.0
+          },
+          "higher_education": {
+            "correlation": 0.0324648658442019,
+            "ci95": [
+              0.006476517205879915,
+              0.05996402969177578
+            ],
+            "sign_retention": 0.9955
+          },
+          "imd_50_plus": {
+            "correlation": 0.016546592954684403,
+            "ci95": [
+              -0.008663982354658026,
+              0.042647452291180256
+            ],
+            "sign_retention": 0.904
+          },
+          "previous_attempts": {
+            "correlation": -0.040561900466075294,
+            "ci95": [
+              -0.06591214449619515,
+              -0.015803690055050022
+            ],
+            "sign_retention": 1.0
+          }
+        },
+        "orientation_changes": {
+          "not_withdrawn": {
+            "any_control_flips": 0.167,
+            "per_control_flip_rate": {
+              "disability": 0.0775,
+              "male": 0.0,
+              "age_35_plus": 0.0,
+              "higher_education": 0.0045,
+              "imd_50_plus": 0.096,
+              "previous_attempts": 0.0
+            },
+            "signed_estimate_sign_only_ci95": [
+              0.1514935689821646,
+              0.16660541563248416
+            ]
+          },
+          "successful_completion": {
+            "any_control_flips": 0.167,
+            "per_control_flip_rate": {
+              "disability": 0.0775,
+              "male": 0.0,
+              "age_35_plus": 0.0,
+              "higher_education": 0.0045,
+              "imd_50_plus": 0.096,
+              "previous_attempts": 0.0
+            },
+            "signed_estimate_sign_only_ci95": [
+              0.26574073862122655,
+              0.28085258527154605
+            ]
+          }
+        },
+        "residualised": {
+          "not_withdrawn": {
+            "correlation": 0.0619227094588831,
+            "ci95": [
+              0.03577051881795328,
+              0.08566473520602547
+            ],
+            "sign_retention": 1.0
+          },
+          "successful_completion": {
+            "correlation": 0.1121521706686913,
+            "ci95": [
+              0.08761009303914169,
+              0.13506536446634174
+            ],
+            "sign_retention": 1.0
+          },
+          "disability": {
+            "correlation": -0.016649845590461516,
+            "ci95": [
+              -0.04259041302386758,
+              0.010981645876712454
+            ],
+            "sign_retention": 0.877
+          },
+          "male": {
+            "correlation": 0.15454213057873334,
+            "ci95": [
+              0.12922376397659652,
+              0.17913335995106788
+            ],
+            "sign_retention": 1.0
+          },
+          "age_35_plus": {
+            "correlation": 0.12487437305512315,
+            "ci95": [
+              0.09640025351146017,
+              0.1534722840082925
+            ],
+            "sign_retention": 1.0
+          },
+          "higher_education": {
+            "correlation": 0.023918351481424897,
+            "ci95": [
+              -0.002901609515557037,
+              0.0504943738513607
+            ],
+            "sign_retention": 0.964
+          },
+          "imd_50_plus": {
+            "correlation": 0.024776253323187083,
+            "ci95": [
+              -0.00034862724913395756,
+              0.05201059471185019
+            ],
+            "sign_retention": 0.972
+          },
+          "previous_attempts": {
+            "correlation": -0.03606604267119662,
+            "ci95": [
+              -0.060362826508395105,
+              -0.012803721163135792
+            ],
+            "sign_retention": 1.0
+          }
+        }
+      },
+      "stable_panel": {
+        "threshold": 0.95,
+        "controls": [
+          "male",
+          "age_35_plus",
+          "higher_education",
+          "previous_attempts"
+        ],
+        "targets": {
+          "not_withdrawn": {
+            "raw": 0.1634892905004031,
+            "raw_ci": [
+              0.11648120620314634,
+              0.21049737479765984
+            ],
+            "orientation": [
+              1,
+              1,
+              1,
+              -1
+            ],
+            "signed_mean": 0.0046281344934218215,
+            "spread": 0.045160530999085,
+            "corrected": 0.15886115600698128,
+            "mom_ci": [
+              0.05863983249551094,
+              0.25908247951845165
+            ],
+            "cov_ci": [
+              0.10698044757805074,
+              0.2107418644359118
+            ]
+          },
+          "successful_completion": {
+            "raw": 0.277736460139465,
+            "raw_ci": [
+              0.22643412939511026,
+              0.32903879088381977
+            ],
+            "orientation": [
+              1,
+              1,
+              1,
+              -1
+            ],
+            "signed_mean": 0.0046281344934218215,
+            "spread": 0.045160530999085,
+            "corrected": 0.2731083256460432,
+            "mom_ci": [
+              0.170802495719807,
+              0.3754141555722794
+            ],
+            "cov_ci": [
+              0.21863785931068355,
+              0.32757879198140283
+            ]
+          }
+        }
+      }
+    },
+    "landmark": {
+      "n": 5292,
+      "n_common_support": 5168,
+      "n_students": 5144,
+      "treated_share": 0.7962962962962963,
+      "imd_missing": 252,
+      "estimates": {
+        "not_withdrawn": {
+          "estimate": 0.13300172962848075,
+          "se": 0.024567731337989472,
+          "proxy_correlation": 0.04815584499434225
+        },
+        "successful_completion": {
+          "estimate": 0.3006064639479196,
+          "se": 0.02624149088110235,
+          "proxy_correlation": 0.09815796244119379
+        },
+        "disability": {
+          "estimate": -0.022211617559114858,
+          "se": 0.017611281625029646,
+          "proxy_correlation": -0.010049322145375383
+        },
+        "male": {
+          "estimate": 0.009260117286687635,
+          "se": 0.027518201088366206,
+          "proxy_correlation": 0.13624098352103176
+        },
+        "age_35_plus": {
+          "estimate": -0.061876364414797026,
+          "se": 0.027848718097869565,
+          "proxy_correlation": 0.12341547419890363
+        },
+        "higher_education": {
+          "estimate": 0.018097338154039577,
+          "se": 0.018921701627001214,
+          "proxy_correlation": 0.034483113755635904
+        },
+        "imd_50_plus": {
+          "estimate": -0.00436739820856602,
+          "se": 0.02510033898651513,
+          "proxy_correlation": 0.011312853756517301
+        },
+        "previous_attempts": {
+          "estimate": -0.06371792376169888,
+          "se": 0.02077116487041728,
+          "proxy_correlation": -0.04087175523052849
+        }
+      },
+      "targets": {
+        "not_withdrawn": {
+          "raw": 0.13300172962848075,
+          "raw_ci": [
+            0.08484986102416536,
+            0.18115359823279614
+          ],
+          "orientation": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "signed_mean": 0.00784053902302965,
+          "spread": 0.03384314352486824,
+          "corrected": 0.1251611906054511,
+          "mom_ci": [
+            0.04319504247729712,
+            0.20712733873360512
+          ],
+          "cov_ci": [
+            0.07439596479778823,
+            0.175926416413114
+          ]
+        },
+        "successful_completion": {
+          "raw": 0.3006064639479196,
+          "raw_ci": [
+            0.24917408692032278,
+            0.35203884097551646
+          ],
+          "orientation": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "signed_mean": 0.00784053902302965,
+          "spread": 0.03384314352486824,
+          "corrected": 0.29276592492488995,
+          "mom_ci": [
+            0.20883061414576615,
+            0.37670123570401376
+          ],
+          "cov_ci": [
+            0.2400344174817035,
+            0.3454974323680764
+          ]
+        }
+      },
+      "drop_one": {
+        "not_withdrawn": {
+          "disability": 0.12803540631266813,
+          "male": 0.1254451062581827,
+          "age_35_plus": 0.11121780991788577,
+          "higher_education": 0.12721255043165308,
+          "imd_50_plus": 0.12271960315913197,
+          "previous_attempts": 0.13633666755318494
+        },
+        "successful_completion": {
+          "disability": 0.29564014063210703,
+          "male": 0.29304984057762157,
+          "age_35_plus": 0.27882254423732467,
+          "higher_education": 0.294817284751092,
+          "imd_50_plus": 0.29032433747857084,
+          "previous_attempts": 0.3039414018726238
+        }
+      },
+      "loco": {
+        "rows": [
+          {
+            "control": "disability",
+            "raw": -0.022211617559114858,
+            "corrected": -0.017245294243302248,
+            "excludes_zero": false
+          },
+          {
+            "control": "male",
+            "raw": 0.009260117286687635,
+            "corrected": 0.001703493916389581,
+            "excludes_zero": false
+          },
+          {
+            "control": "age_35_plus",
+            "raw": -0.061876364414797026,
+            "corrected": -0.083660284125392,
+            "excludes_zero": true
+          },
+          {
+            "control": "higher_education",
+            "raw": 0.018097338154039577,
+            "corrected": 0.012308158957211912,
+            "excludes_zero": false
+          },
+          {
+            "control": "imd_50_plus",
+            "raw": -0.00436739820856602,
+            "corrected": -0.014649524677914805,
+            "excludes_zero": false
+          },
+          {
+            "control": "previous_attempts",
+            "raw": -0.06371792376169888,
+            "corrected": -0.06705286168640308,
+            "excludes_zero": true
+          }
+        ],
+        "raw_rmse": 0.03832830073593111,
+        "corrected_rmse": 0.045021348298230145,
+        "excluded": 2,
+        "k": 6
+      },
+      "sign_stability_common_support": {
+        "marginal": {
+          "not_withdrawn": {
+            "correlation": 0.04815584499434229,
+            "ci95": [
+              0.02404098921923728,
+              0.07231362382967439
+            ],
+            "sign_retention": 1.0
+          },
+          "successful_completion": {
+            "correlation": 0.0981579624411936,
+            "ci95": [
+              0.07416211701767171,
+              0.12130034845605125
+            ],
+            "sign_retention": 1.0
+          },
+          "disability": {
+            "correlation": -0.010049322145375374,
+            "ci95": [
+              -0.03714619354938212,
+              0.017942408511318307
+            ],
+            "sign_retention": 0.7785
+          },
+          "male": {
+            "correlation": 0.1362409835210316,
+            "ci95": [
+              0.11255459851237065,
+              0.16115187058439825
+            ],
+            "sign_retention": 1.0
+          },
+          "age_35_plus": {
+            "correlation": 0.12341547419890342,
+            "ci95": [
+              0.09212074184602217,
+              0.15694273502195627
+            ],
+            "sign_retention": 1.0
+          },
+          "higher_education": {
+            "correlation": 0.0344831137556359,
+            "ci95": [
+              0.00919757553044235,
+              0.06275952422540203
+            ],
+            "sign_retention": 0.997
+          },
+          "imd_50_plus": {
+            "correlation": 0.01131285375651727,
+            "ci95": [
+              -0.01423465828502154,
+              0.04118060878343265
+            ],
+            "sign_retention": 0.7955
+          },
+          "previous_attempts": {
+            "correlation": -0.0408717552305285,
+            "ci95": [
+              -0.0649625561359484,
+              -0.013996128032219252
+            ],
+            "sign_retention": 0.997
+          }
+        },
+        "orientation_changes": {
+          "not_withdrawn": {
+            "any_control_flips": 0.3815,
+            "per_control_flip_rate": {
+              "disability": 0.2215,
+              "male": 0.0,
+              "age_35_plus": 0.0,
+              "higher_education": 0.003,
+              "imd_50_plus": 0.2045,
+              "previous_attempts": 0.003
+            },
+            "signed_estimate_sign_only_ci95": [
+              0.12370539120259576,
+              0.13256506312515606
+            ]
+          },
+          "successful_completion": {
+            "any_control_flips": 0.3815,
+            "per_control_flip_rate": {
+              "disability": 0.2215,
+              "male": 0.0,
+              "age_35_plus": 0.0,
+              "higher_education": 0.003,
+              "imd_50_plus": 0.2045,
+              "previous_attempts": 0.003
+            },
+            "signed_estimate_sign_only_ci95": [
+              0.2913101255220346,
+              0.30016979744459493
+            ]
+          }
+        },
+        "residualised": {
+          "not_withdrawn": {
+            "correlation": 0.040935473398508816,
+            "ci95": [
+              0.015795107737924717,
+              0.0647020479466274
+            ],
+            "sign_retention": 0.9985
+          },
+          "successful_completion": {
+            "correlation": 0.0914446253698002,
+            "ci95": [
+              0.06721203559805249,
+              0.11461037682518202
+            ],
+            "sign_retention": 1.0
+          },
+          "disability": {
+            "correlation": -0.0035763791721394674,
+            "ci95": [
+              -0.030933195831493798,
+              0.025398600428705433
+            ],
+            "sign_retention": 0.602
+          },
+          "male": {
+            "correlation": 0.1343575859411097,
+            "ci95": [
+              0.11059806813337637,
+              0.15930039409563423
+            ],
+            "sign_retention": 1.0
+          },
+          "age_35_plus": {
+            "correlation": 0.1220268081215588,
+            "ci95": [
+              0.09152635584499229,
+              0.15500364540448713
+            ],
+            "sign_retention": 1.0
+          },
+          "higher_education": {
+            "correlation": 0.026832233771231104,
+            "ci95": [
+              0.0008935863423502218,
+              0.05611365001818842
+            ],
+            "sign_retention": 0.9785
+          },
+          "imd_50_plus": {
+            "correlation": 0.02060593209813012,
+            "ci95": [
+              -0.0063151623030122134,
+              0.05061771012035621
+            ],
+            "sign_retention": 0.9295
+          },
+          "previous_attempts": {
+            "correlation": -0.026036412776750107,
+            "ci95": [
+              -0.04833136231058285,
+              0.0004987719693603016
+            ],
+            "sign_retention": 0.9735
+          }
+        }
+      },
+      "stable_panel": {
+        "threshold": 0.95,
+        "controls": [
+          "male",
+          "age_35_plus",
+          "higher_education",
+          "previous_attempts"
+        ],
+        "targets": {
+          "not_withdrawn": {
+            "raw": 0.13300172962848075,
+            "raw_ci": [
+              0.08484986102416536,
+              0.18115359823279614
+            ],
+            "orientation": [
+              1,
+              1,
+              1,
+              -1
+            ],
+            "signed_mean": 0.007299753696907267,
+            "spread": 0.04599663087643843,
+            "corrected": 0.12570197593157348,
+            "mom_ci": [
+              0.02349660101355154,
+              0.2279073508495954
+            ],
+            "cov_ci": [
+              0.07102421486325805,
+              0.1803797369998889
+            ]
+          },
+          "successful_completion": {
+            "raw": 0.3006064639479196,
+            "raw_ci": [
+              0.24917408692032278,
+              0.35203884097551646
+            ],
+            "orientation": [
+              1,
+              1,
+              1,
+              -1
+            ],
+            "signed_mean": 0.007299753696907267,
+            "spread": 0.04599663087643843,
+            "corrected": 0.29330671025101235,
+            "mom_ci": [
+              0.18951545041303253,
+              0.39709797008899217
+            ],
+            "cov_ci": [
+              0.23796021587517582,
+              0.3486532046268489
+            ]
+          }
+        }
+      }
+    },
+    "landmark_strict": {
+      "n": 5270,
+      "n_common_support": 5130,
+      "n_students": 5108,
+      "treated_share": 0.7996204933586337,
+      "imd_missing": 252,
+      "estimates": {
+        "not_withdrawn": {
+          "estimate": 0.1247910318084789,
+          "se": 0.02458435433614713,
+          "proxy_correlation": 0.04931551262519722
+        },
+        "successful_completion": {
+          "estimate": 0.2685316622169868,
+          "se": 0.029285564135497245,
+          "proxy_correlation": 0.09588648675762149
+        },
+        "disability": {
+          "estimate": -0.03396429731273136,
+          "se": 0.020896861699915857,
+          "proxy_correlation": -0.008021293796729617
+        },
+        "male": {
+          "estimate": 0.012564600081821704,
+          "se": 0.030119706363830972,
+          "proxy_correlation": 0.12854315797935267
+        },
+        "age_35_plus": {
+          "estimate": -0.0604009578447453,
+          "se": 0.030399629740265763,
+          "proxy_correlation": 0.12829411643852429
+        },
+        "higher_education": {
+          "estimate": 0.002838872912945606,
+          "se": 0.020356182250228106,
+          "proxy_correlation": 0.0379133839409869
+        },
+        "imd_50_plus": {
+          "estimate": -0.027768673582873396,
+          "se": 0.027997448954241475,
+          "proxy_correlation": 0.01445511195093933
+        },
+        "previous_attempts": {
+          "estimate": -0.051326934691147776,
+          "se": 0.02166134128034331,
+          "proxy_correlation": -0.04429836773479876
+        }
+      },
+      "targets": {
+        "not_withdrawn": {
+          "raw": 0.1247910318084789,
+          "raw_ci": [
+            0.07660658272645943,
+            0.17297548089049838
+          ],
+          "orientation": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "signed_mean": 0.0020875122618379586,
+          "spread": 0.031835943279259066,
+          "corrected": 0.12270351954664095,
+          "mom_ci": [
+            0.043867205196473885,
+            0.20153983389680802
+          ],
+          "cov_ci": [
+            0.0716462071166322,
+            0.1737608319766497
+          ]
+        },
+        "successful_completion": {
+          "raw": 0.2685316622169868,
+          "raw_ci": [
+            0.21113301124447434,
+            0.3259303131894993
+          ],
+          "orientation": [
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "signed_mean": 0.0020875122618379586,
+          "spread": 0.031835943279259066,
+          "corrected": 0.26644414995514887,
+          "mom_ci": [
+            0.18166190853369943,
+            0.3512263913765983
+          ],
+          "cov_ci": [
+            0.20625436247558515,
+            0.3266339374347126
+          ]
+        }
+      },
+      "drop_one": {
+        "not_withdrawn": {
+          "disability": 0.12907887655681963,
+          "male": 0.12479893711063769,
+          "age_35_plus": 0.11020582552532429,
+          "higher_education": 0.12285379167686247,
+          "imd_50_plus": 0.11673228237769867,
+          "previous_attempts": 0.1325514040325029
+        },
+        "successful_completion": {
+          "disability": 0.27281950696532753,
+          "male": 0.2685395675191456,
+          "age_35_plus": 0.2539464559338322,
+          "higher_education": 0.2665944220853704,
+          "imd_50_plus": 0.2604729127862066,
+          "previous_attempts": 0.2762920344410108
+        }
+      },
+      "loco": {
+        "rows": [
+          {
+            "control": "disability",
+            "raw": -0.03396429731273136,
+            "corrected": -0.03825214206107208,
+            "excludes_zero": false
+          },
+          {
+            "control": "male",
+            "raw": 0.012564600081821704,
+            "corrected": 0.012572505383980494,
+            "excludes_zero": false
+          },
+          {
+            "control": "age_35_plus",
+            "raw": -0.0604009578447453,
+            "corrected": -0.0749861641278999,
+            "excludes_zero": true
+          },
+          {
+            "control": "higher_education",
+            "raw": 0.002838872912945606,
+            "corrected": 0.0009016327813291772,
+            "excludes_zero": false
+          },
+          {
+            "control": "imd_50_plus",
+            "raw": -0.027768673582873396,
+            "corrected": -0.035827423013653624,
+            "excludes_zero": false
+          },
+          {
+            "control": "previous_attempts",
+            "raw": -0.051326934691147776,
+            "corrected": -0.05908730691517178,
+            "excludes_zero": false
+          }
+        ],
+        "raw_rmse": 0.03735713013710546,
+        "corrected_rmse": 0.044758511470755206,
+        "excluded": 1,
+        "k": 6
+      },
+      "sign_stability_common_support": {
+        "marginal": {
+          "not_withdrawn": {
+            "correlation": 0.04931551262519709,
+            "ci95": [
+              0.026126899542259975,
+              0.07381759649815668
+            ],
+            "sign_retention": 1.0
+          },
+          "successful_completion": {
+            "correlation": 0.09588648675762142,
+            "ci95": [
+              0.07296075635687295,
+              0.12168118826322834
+            ],
+            "sign_retention": 1.0
+          },
+          "disability": {
+            "correlation": -0.008021293796729624,
+            "ci95": [
+              -0.03457086241699511,
+              0.019646790661580097
+            ],
+            "sign_retention": 0.727
+          },
+          "male": {
+            "correlation": 0.1285431579793526,
+            "ci95": [
+              0.10441883542281012,
+              0.15320645284270148
+            ],
+            "sign_retention": 1.0
+          },
+          "age_35_plus": {
+            "correlation": 0.12829411643852404,
+            "ci95": [
+              0.09585224899405256,
+              0.1598028253065955
+            ],
+            "sign_retention": 1.0
+          },
+          "higher_education": {
+            "correlation": 0.037913383940986985,
+            "ci95": [
+              0.012818255901252882,
+              0.0666129241036679
+            ],
+            "sign_retention": 0.998
+          },
+          "imd_50_plus": {
+            "correlation": 0.014455111950939336,
+            "ci95": [
+              -0.012638919159555992,
+              0.04293653206649468
+            ],
+            "sign_retention": 0.8495
+          },
+          "previous_attempts": {
+            "correlation": -0.04429836773479868,
+            "ci95": [
+              -0.06828427260336585,
+              -0.019933284659501154
+            ],
+            "sign_retention": 0.9995
+          }
+        },
+        "orientation_changes": {
+          "not_withdrawn": {
+            "any_control_flips": 0.372,
+            "per_control_flip_rate": {
+              "disability": 0.273,
+              "male": 0.0,
+              "age_35_plus": 0.0,
+              "higher_education": 0.002,
+              "imd_50_plus": 0.1505,
+              "previous_attempts": 0.0005
+            },
+            "signed_estimate_sign_only_ci95": [
+              0.11344729501901649,
+              0.13402495198421807
+            ]
+          },
+          "successful_completion": {
+            "any_control_flips": 0.372,
+            "per_control_flip_rate": {
+              "disability": 0.273,
+              "male": 0.0,
+              "age_35_plus": 0.0,
+              "higher_education": 0.002,
+              "imd_50_plus": 0.1505,
+              "previous_attempts": 0.0005
+            },
+            "signed_estimate_sign_only_ci95": [
+              0.2571879254275244,
+              0.277765582392726
+            ]
+          }
+        },
+        "residualised": {
+          "not_withdrawn": {
+            "correlation": 0.04315541833012113,
+            "ci95": [
+              0.01933979375951927,
+              0.06819261656838936
+            ],
+            "sign_retention": 0.999
+          },
+          "successful_completion": {
+            "correlation": 0.09010772980267288,
+            "ci95": [
+              0.0664071409686423,
+              0.11571643286115069
+            ],
+            "sign_retention": 1.0
+          },
+          "disability": {
+            "correlation": -0.0012311214779684083,
+            "ci95": [
+              -0.028600348878842004,
+              0.027027364198451434
+            ],
+            "sign_retention": 0.559
+          },
+          "male": {
+            "correlation": 0.12711736479394817,
+            "ci95": [
+              0.10340102885576496,
+              0.15211978008865254
+            ],
+            "sign_retention": 1.0
+          },
+          "age_35_plus": {
+            "correlation": 0.1265836055759065,
+            "ci95": [
+              0.09577714775226635,
+              0.15849438802758936
+            ],
+            "sign_retention": 1.0
+          },
+          "higher_education": {
+            "correlation": 0.02995479233510445,
+            "ci95": [
+              0.003186241341371653,
+              0.05780224163590378
+            ],
+            "sign_retention": 0.987
+          },
+          "imd_50_plus": {
+            "correlation": 0.024178409569489738,
+            "ci95": [
+              -0.003922015621028364,
+              0.05400413878860489
+            ],
+            "sign_retention": 0.957
+          },
+          "previous_attempts": {
+            "correlation": -0.028627990683851707,
+            "ci95": [
+              -0.0517968322880279,
+              -0.004682625738328288
+            ],
+            "sign_retention": 0.989
+          }
+        }
+      },
+      "stable_panel": {
+        "threshold": 0.95,
+        "controls": [
+          "male",
+          "age_35_plus",
+          "higher_education",
+          "previous_attempts"
+        ],
+        "targets": {
+          "not_withdrawn": {
+            "raw": 0.1247910318084789,
+            "raw_ci": [
+              0.07660658272645943,
+              0.17297548089049838
+            ],
+            "orientation": [
+              1,
+              1,
+              1,
+              -1
+            ],
+            "signed_mean": 0.0015823624602924469,
+            "spread": 0.038307750642737885,
+            "corrected": 0.12320866934818646,
+            "mom_ci": [
+              0.0339953319778703,
+              0.21242200671850262
+            ],
+            "cov_ci": [
+              0.06856656115551263,
+              0.1778507775408603
+            ]
+          },
+          "successful_completion": {
+            "raw": 0.2685316622169868,
+            "raw_ci": [
+              0.21113301124447434,
+              0.3259303131894993
+            ],
+            "orientation": [
+              1,
+              1,
+              1,
+              -1
+            ],
+            "signed_mean": 0.0015823624602924469,
+            "spread": 0.038307750642737885,
+            "corrected": 0.26694929975669435,
+            "mom_ci": [
+              0.1724406569515179,
+              0.3614579425618708
+            ],
+            "cov_ci": [
+              0.20491613688025107,
+              0.32898246263313763
+            ]
+          }
+        }
+      }
+    }
+  }
+}

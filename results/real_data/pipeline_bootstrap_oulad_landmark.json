@@ -1,0 +1,36 @@
+{
+  "label": "oulad_landmark",
+  "resamples": 500,
+  "fast": false,
+  "loco_rises": 0.94,
+  "targets": {
+    "not_withdrawn": {
+      "point_raw": 0.13300172962848075,
+      "point_signed": 0.1251611906054511,
+      "raw_ci95": [
+        0.0872,
+        0.2116
+      ],
+      "signed_ci95": [
+        0.083,
+        0.2143
+      ],
+      "signs": "-++++-",
+      "any_sign_change": 0.324
+    },
+    "successful_completion": {
+      "point_raw": 0.3006064639479196,
+      "point_signed": 0.29276592492488995,
+      "raw_ci95": [
+        0.2175,
+        0.3702
+      ],
+      "signed_ci95": [
+        0.2117,
+        0.3643
+      ],
+      "signs": "-++++-",
+      "any_sign_change": 0.324
+    }
+  }
+}

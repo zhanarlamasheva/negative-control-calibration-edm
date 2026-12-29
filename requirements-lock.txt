@@ -1,0 +1,7 @@
+# Versions behind the bootstrap analyses, Table A8 and results/real_data/recorded_versions (Python 3.13.18, Linux x86_64)
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.5.0
+matplotlib==3.11.2
